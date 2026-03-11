@@ -1,0 +1,81 @@
+<main class="min-h-screen bg-gradient-to-br from-cyan-50 via-white to-emerald-50 px-4 py-10 sm:px-6">
+	<section class="mx-auto w-full max-w-2xl rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-glow backdrop-blur sm:p-10">
+		<div class="mb-6 flex items-center justify-between gap-4">
+			<div>
+				<p class="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-700">Access Portal</p>
+				<h1 class="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">User Registration</h1>
+			</div>
+			<a routerLink="/users" class="inline-flex items-center rounded-xl bg-white px-4 py-2 text-sm font-semibold text-slate-700 ring-1 ring-slate-300 transition hover:bg-slate-50">
+				View Users
+			</a>
+		</div>
+
+		<form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-5">
+			<div>
+				<label for="username" class="mb-1.5 block text-sm font-semibold text-slate-800">Username</label>
+				<input
+					id="username"
+					type="text"
+					formControlName="username"
+					class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
+					placeholder="Enter your username"
+				/>
+				<small *ngIf="hasFieldError('username', 'required')" class="mt-1 block text-xs font-medium text-rose-600">
+					Username is required.
+				</small>
+				<small *ngIf="hasFieldError('username', 'minlength')" class="mt-1 block text-xs font-medium text-rose-600">
+					Username must have at least 2 characters.
+				</small>
+				<small *ngIf="hasFieldError('username', 'maxlength')" class="mt-1 block text-xs font-medium text-rose-600">
+					Username cannot be longer than 35 characters.
+				</small>
+				<small *ngIf="hasFieldError('username', 'numericOnly')" class="mt-1 block text-xs font-medium text-rose-600">
+					Username cannot be numeric only.
+				</small>
+			</div>
+
+			<div>
+				<label for="email" class="mb-1.5 block text-sm font-semibold text-slate-800">Email</label>
+				<input
+					id="email"
+					type="email"
+					formControlName="email"
+					class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
+					placeholder="name@example.com"
+				/>
+				<small *ngIf="hasFieldError('email', 'required')" class="mt-1 block text-xs font-medium text-rose-600">
+					Email is required.
+				</small>
+				<small *ngIf="hasFieldError('email', 'email')" class="mt-1 block text-xs font-medium text-rose-600">
+					Enter a valid email.
+				</small>
+			</div>
+
+			<div>
+				<label for="password" class="mb-1.5 block text-sm font-semibold text-slate-800">Password</label>
+				<input
+					id="password"
+					type="password"
+					formControlName="password"
+					class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-slate-900 outline-none transition focus:border-cyan-500 focus:ring-4 focus:ring-cyan-100"
+					placeholder="Enter your password"
+				/>
+				<small *ngIf="hasFieldError('password', 'required')" class="mt-1 block text-xs font-medium text-rose-600">
+					Password is required.
+				</small>
+			</div>
+
+			<button
+				type="submit"
+				[disabled]="registerForm.invalid || isSaving"
+				class="inline-flex w-full items-center justify-center rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:bg-slate-400"
+			>
+				{{ isSaving ? 'Saving...' : 'Register' }}
+			</button>
+
+			<p *ngIf="saveErrorMessage" class="rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">
+				{{ saveErrorMessage }}
+			</p>
+		</form>
+	</section>
+</main>
